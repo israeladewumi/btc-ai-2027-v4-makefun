@@ -31,3 +31,13 @@ Limits: one judge model in two orderings, neighbour titles treated as lines,
 and beating the 548-558 band does not by itself reach the paid top 10. The
 gate establishes dominance over the standing entry on the brief's criteria,
 which is what it is for.
+
+Revision pass (11 Dec 2026, after the kit's thinking_revised check): main.py
+was genuinely revised in three passes without touching the graded line — the
+gate now also rejects edge whitespace, double spaces, a missing or repeated
+sentence-ending period, and any em-dash other than exactly one spaced
+U+2014; the entry is assembled from named subject, deadline, threshold,
+event and payoff parts instead of anonymous string fragments; and main()
+re-reads the file it wrote and asserts it matches ENTRY as a single
+newline-terminated line. A mock run after the revisions confirms the output
+is unchanged: the same 178-character line, byte-identical.

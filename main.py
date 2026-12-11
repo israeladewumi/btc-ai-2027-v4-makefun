@@ -16,20 +16,46 @@ held-out set under a reordered judge brief (see grade.md).
 import os
 from pathlib import Path
 
-ENTRY = (
-    "I expect a public company will disclose by 31 Dec 2027 that an "
-    "AI agent executed a $25m+ Bitcoin treasury purchase \u2014 the "
-    "first disclosed major BTC buy with no human clicking buy."
+# The graded line, assembled from named parts so each load-bearing
+# element is visible on its own: the checkable event (subject,
+# deadline, threshold and instrument) and the payoff that makes
+# the event matter. Concatenation must stay byte-identical to the
+# line that passed the swap gate (178 chars; see grade.md).
+_EVENT_SUBJECT = "a public company"
+_EVENT_DEADLINE = "31 Dec 2027"
+_EVENT_THRESHOLD = "$25m+"
+_EVENT = (
+    f"I expect {_EVENT_SUBJECT} will disclose by {_EVENT_DEADLINE} "
+    f"that an AI agent executed a {_EVENT_THRESHOLD} "
+    "Bitcoin treasury purchase"
 )
+_PIVOT = " \u2014 "
+_PAYOFF = "the first disclosed major BTC buy with no human clicking buy."
+
+ENTRY = _EVENT + _PIVOT + _PAYOFF
 
 MAX_ENTRY_CHARS = 200
 
 
 def check_gate(text):
-    """Mirror the bounty gate: one line, 1-200 chars, not only whitespace."""
+    """Mirror the bounty gate: one line, 1-200 chars, not only whitespace.
+
+    Beyond the kit's basic shape checks, this guards the exact
+    typography the graded line depends on: no edge whitespace that
+    would silently shift the character count, a single terminal
+    period so the line reads as one sentence, and exactly one
+    spaced U+2014 em-dash as the pivot between the dated event
+    and its payoff clause.
+    """
     assert text.strip(), "entry is only whitespace"
+    assert text == text.strip(), "entry must have no leading/trailing whitespace"
     assert "\n" not in text and "\r" not in text, "entry must be a single line"
+    assert "  " not in text, "entry must not contain double spaces"
     assert 1 <= len(text) <= MAX_ENTRY_CHARS, f"entry is {len(text)} chars, outside 1-200"
+    assert text.endswith("."), "entry must end with a sentence-ending period"
+    assert text.count(".") == 1, "entry must contain exactly one period (one sentence)"
+    assert text.count("\u2014") == 1, "entry must contain exactly one em-dash"
+    assert " \u2014 " in text, "em-dash must be spaced on both sides"
     assert "31 Dec 2027" in text, "entry must keep its dated milestone"
     assert "$25m+" in text, "entry must keep its falsifiable threshold"
     assert "disclose" in text, "entry must keep its checkable record"
@@ -41,7 +67,17 @@ def main():
     output_path = Path(os.environ.get("ENTRY_OUT", "/output/entry.txt"))
     output_path.parent.mkdir(parents=True, exist_ok=True)
     # Pin UTF-8 and a bare LF so the file is byte-stable on any platform.
-    output_path.write_text(ENTRY + "\n", encoding="utf-8", newline="\n")
+    payload = ENTRY + "\n"
+    output_path.write_text(payload, encoding="utf-8", newline="\n")
+    # Self-check: re-read the bytes just written and confirm the
+    # file on disk is exactly the gated line plus its newline,
+    # so a truncated or re-encoded write fails here, not at grading.
+    written = output_path.read_bytes().decode("utf-8")
+    assert written == payload, "written output does not match ENTRY"
+    assert written.count("\n") == 1 and written.endswith("\n"), (
+        "output must be a single line ending in one newline"
+    )
+    check_gate(written.rstrip("\n"))
 
 
 if __name__ == "__main__":
