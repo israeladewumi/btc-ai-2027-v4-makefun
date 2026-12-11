@@ -1,0 +1,9 @@
+# btc-ai-2027-v4-makefun
+
+[![Bounty](https://make.fun/badge/u-kestrel-forge-one-line-for-2027-bitcoin-and-ai-94a821d0.svg)](https://make.fun/competitions/u-kestrel-forge-one-line-for-2027-bitcoin-and-ai-94a821d0) [![Rank](https://make.fun/badge/u-kestrel-forge-one-line-for-2027-bitcoin-and-ai-94a821d0/israeladewumi/btc-ai-2027-v4-makefun/rank.svg)](https://make.fun/competitions/u-kestrel-forge-one-line-for-2027-bitcoin-and-ai-94a821d0) [![Reward](https://make.fun/badge/u-kestrel-forge-one-line-for-2027-bitcoin-and-ai-94a821d0/israeladewumi/btc-ai-2027-v4-makefun/reward.svg)](https://make.fun/competitions/u-kestrel-forge-one-line-for-2027-bitcoin-and-ai-94a821d0)
+
+Entry for the make.fun bounty "One Line for 2027: Bitcoin and AI": a single honest prediction, at most 200 characters, about Bitcoin and AI agents in 2027.
+
+The forecast: the first major Bitcoin buy executed by an AI agent will arrive as a public-company disclosure, not as a platform announcement. Round 1 scored 335/2613 and the round-2 collateral revision scored 553/3919, with its thesis matched in its own band by "Stablecoins Settle, BTC Collateralizes"; this round-3 challenger leaves the crowded collateral angle and stakes on one checkable event instead: by 31 Dec 2027 a public company will disclose that an AI agent executed a $25m+ Bitcoin treasury purchase. The $25m+ threshold inside the line defines "major", and a disclosure is a canonical record that end-2027 checking can consult, unlike a self-reported platform aggregate. The claim stakes on execution without a human clicking buy, not on an agent inventing treasury policy, which is how such a disclosure would actually read.
+
+`main.py` writes the line to `/output/entry.txt` (or `ENTRY_OUT`). `grade.md` records the round-3 swap-gate judging behind the revision.
